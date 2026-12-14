@@ -486,7 +486,7 @@ const treeDatabase = {
                 type: "[2/3] - Proficient",
                 req: "",
                 desc: "The protocols and infrastructure that allow devices and systems to communicate across networks.",
-                descLong: "At Cisco, I worked directly with network infrastructure, engineering telemetry platforms that handled real-time data from approximately 2,500 routers. To supplement that enterprise experience with formal theory, I'm enrolled in a Computer Networks course, have read Cisco Networking Simplified, and am familiar with concepts like the OSI Model's layered structure.",
+                descLong: "At Cisco, I worked directly with network infrastructure, engineering telemetry platforms that handled real-time data from approximately 2,500 routers. To supplement that enterprise experience with formal theory, I have kane a Computer Networks course at WPI, have read Cisco Networking Simplified, and am familiar with concepts like the OSI Model's layered structure.",
                 points: "2/3",
                 pointClass: "proficient",
                 gridPos: "3 / 1"
@@ -643,11 +643,11 @@ const treeDatabase = {
                 label: "Artificial<br>Intelligence",
                 icon: "Computer_Icons/AI.png",
                 title: "Artificial Intelligence",
-                type: "[1/3] - Familiar",
+                type: "[2/3] - Familiar",
                 req: "",
                 desc: "The logic, algorithms, and models used to simulate decision-making or intelligent behavior in software.",
                 descLong: "My background in programming and game development gives me a foundation in the logic structures, state machines, and algorithmic decision-making that underpin AI. I'll be formalizing this next year with three dedicated courses: Machine Learning, Introduction to Artificial Intelligence, and Artificial Intelligence in Games.",
-                points: "1/3",
+                points: "2/3",
                 pointClass: "familiar",
                 gridPos: "7 / 3"
             },
