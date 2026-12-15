@@ -173,11 +173,12 @@
     }
 }
 
-.talent-tree-container h1 {
+.talent-tree-container h3 {
     position: absolute;
     top: clamp(8px, 1.5lvh, 24px);
     left: 0;
     right: 0;
+    margin: 0.67em 0;
 
     z-index: 10;
 
@@ -192,21 +193,21 @@
 
 /*Vertical Phones*/
 @media (max-width: 600px) and (orientation: portrait) {
-    .talent-tree-container h1 {
+    .talent-tree-container h3 {
         font-size: clamp(1.25rem, 2lvh, 1.75rem);
     }
 }
 
 /*Large Monitor*/
 @media (min-width: 1700px) {
-    .talent-tree-container h1 {
+    .talent-tree-container h3 {
         font-size: clamp(1.3rem, 3.25lvh, 2rem);
     }
 }
 
 /*Landscape Phones*/
 @media (max-width: 1699px) and (max-height: 500px) and (orientation: landscape)  {
-    .talent-tree-container h1 {
+    .talent-tree-container h3 {
         font-size: clamp(0.85rem, 2.2lvh, 1.1rem);
         letter-spacing: 0.1vw;
     }
@@ -215,20 +216,20 @@
 /*Landscape Tablet*/
 @media (min-width: 601px) and (max-width: 999px) and (orientation: landscape) and (min-height: 501px),
 (min-width: 1000px) and (max-width: 1366px) and (orientation: landscape) and (min-height: 501px) and (pointer: coarse) {
-    .talent-tree-container h1 {
+    .talent-tree-container h3 {
         font-size: clamp(1rem, 2.5lvh, 2rem);
     }
 }
 
 /*Square Tablets/Foldables*/
 @media (max-width: 900px) and (max-height: 850px) and (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) {
-    .talent-tree-container h1 {
+    .talent-tree-container h3 {
         font-size: clamp(1rem, 3lvh, 1.75rem);
     }
 }
 
 #tree-arts {
-    background-image: url('images/arts_bg.png');
+    background-image: url('images/arts_bg.webp');
 }
 
 #tree-games {
@@ -236,7 +237,7 @@
 }
 
 #tree-computers {
-    background-image: url('images/computers_bg.png');
+    background-image: url('images/computers_bg.webp');
 }
 
 .tree-focused {
