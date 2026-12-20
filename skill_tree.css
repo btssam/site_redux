@@ -542,6 +542,17 @@
     opacity: 1;
 }
 
+/*pinned open after clicking a node*/
+.wow-tooltip.pinned {
+    pointer-events: auto;
+    user-select: text;
+    border-color: #FFD700;
+}
+
+.wow-tooltip.pinned .tooltip-green {
+    cursor: pointer;
+}
+
 .tooltip-title {
     color: white;
     font-size: clamp(1.5rem, 2.0lvh, 1.7rem);

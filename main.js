@@ -5,6 +5,57 @@ const reqEl = tooltip.querySelector('.tooltip-req');
 const descEl = tooltip.querySelector('.tooltip-desc');
 const greenEl = tooltip.querySelector('.tooltip-green');
 const SVG_NS = 'http://www.w3.org/2000/svg';
+let pinnedNode = null;
+
+//
+//Tooltip Helpers
+//
+
+function populateTooltip(nodeData, expanded) {
+    titleEl.textContent = nodeData.title;
+    typeEl.textContent = nodeData.type;
+    reqEl.textContent = nodeData.req;
+
+    if (expanded && nodeData.descLong) {
+        descEl.innerHTML = nodeData.desc + "<br><br>" + nodeData.descLong;
+        greenEl.textContent = "Click Anywhere To Close";
+        greenEl.style.display = '';
+    } else {
+        descEl.innerHTML = nodeData.desc;
+        greenEl.textContent = "Click To Learn More";
+        greenEl.style.display = '';
+    }
+}
+
+function positionTooltip(clientX, clientY) {
+    const offset = 15;
+    const tooltipWidth = tooltip.offsetWidth;
+    const tooltipHeight = tooltip.offsetHeight;
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    //default position is bottom-right based on viewport (client) coordinates
+    let x = clientX + offset;
+    let y = clientY + offset;
+    //if tooltip is over the right edge, flip it to the left
+    if (x + tooltipWidth > viewportWidth) {
+        x = clientX - tooltipWidth - offset;
+    }
+    //if tooltip is over the bottom edge, flip it to the top
+    if (y + tooltipHeight > viewportHeight) {
+        y = clientY - tooltipHeight - offset;
+    }
+    //keep within the top-left edges if an expanded tooltip is taller/wider than the remaining space
+    x = Math.max(8, x);
+    y = Math.max(8, y);
+    //add window.scrollX/Y to convert back to document coordinates, to account for zooming
+    tooltip.style.left = (x + window.scrollX) + 'px';
+    tooltip.style.top = (y + window.scrollY) + 'px';
+}
+
+function closeTooltip() {
+    pinnedNode = null;
+    tooltip.classList.remove('visible', 'pinned');
+}
 
 // when to disable scroll snapping / desktop layout behaviors i.e. compact windows that cant show all content in one screen
 const compactLayoutQuery = window.matchMedia(
@@ -43,53 +94,49 @@ function buildTreeHTML(treeKey, containerId) {
         `;
 
         nodeDiv.addEventListener('mouseenter', () => {
-            titleEl.textContent = nodeData.title;
-            typeEl.textContent = nodeData.type;
-            descEl.innerHTML = nodeData.desc;
-            reqEl.textContent = nodeData.req;
-            greenEl.textContent = "Click To Learn More";
-            greenEl.style.display = '';
+            if (pinnedNode) return;
+            populateTooltip(nodeData, false);
             tooltip.classList.add('visible');
         });
 
-        //click to learn more, expanding the description
+        //click to pin/unpin the expanded description
         nodeDiv.addEventListener('click', (e) => {
-            if (nodeData.descLong) {
-                descEl.innerHTML = nodeData.desc + "<br><br>" +nodeData.descLong;
-                greenEl.style.display = 'none';
+            if (!nodeData.descLong) return;
 
-                //recalculate if tooltip needs shifted/overlapping with bottom edge
-                const tooltipRect = tooltip.getBoundingClientRect();
-                if (tooltipRect.bottom > window.innerHeight - 20) {
-                    tooltip.style.top = `${e.clientY + window.scrollY - tooltipRect.height - 15}px`;
+            const nodeRect = nodeDiv.getBoundingClientRect();
+            const anchorX = (e.clientX === 0 && e.clientY === 0)
+                ? nodeRect.left + (nodeRect.width / 2)
+                : e.clientX;
+            const anchorY = (e.clientX === 0 && e.clientY === 0)
+                ? nodeRect.top + (nodeRect.height / 2)
+                : e.clientY;
+
+            //clicking the already-pinned node unpins it (returning to hover preview on mouse devices)
+            if (pinnedNode === nodeDiv) {
+                if (finePointerQuery.matches) {
+                    pinnedNode = null;
+                    tooltip.classList.remove('pinned');
+                    populateTooltip(nodeData, false);
+                    positionTooltip(anchorX, anchorY);
+                } else {
+                    closeTooltip();
                 }
+                return;
             }
+
+            pinnedNode = nodeDiv;
+            populateTooltip(nodeData, true);
+            tooltip.classList.add('visible', 'pinned');
+            positionTooltip(anchorX, anchorY);
         });
 
         nodeDiv.addEventListener('mousemove', (e) => {
-            const offset = 15;
-
-            const tooltipWidth = tooltip.offsetWidth;
-            const tooltipHeight = tooltip.offsetHeight;
-            const viewportWidth = window.innerWidth;
-            const viewportHeight = window.innerHeight;
-            //default position is bottom-right based on viewport (client) coordinates
-            let x = e.clientX + offset;
-            let y = e.clientY + offset;
-            //if tooltip is over the right edge, flip it to the left
-            if (x + tooltipWidth > viewportWidth) {
-                x = e.clientX - tooltipWidth - offset;
-            }
-            //if tooltip is over the bottom edge, flip it to the top
-            if (y + tooltipHeight > viewportHeight) {
-                y = e.clientY - tooltipHeight - offset;
-            }
-            //add window.scrollX/Y to convert back to document coordinates, to account for zooming
-            tooltip.style.left = (x + window.scrollX) + 'px';
-            tooltip.style.top = (y + window.scrollY) + 'px';
+            if (pinnedNode) return;
+            positionTooltip(e.clientX, e.clientY);
         });
 
         nodeDiv.addEventListener('mouseleave', () => {
+            if (pinnedNode) return;
             tooltip.classList.remove('visible');
         });
 
@@ -203,6 +250,23 @@ buildTreeHTML('arts', 'tree-arts');
 buildTreeHTML('games', 'tree-games');
 buildTreeHTML('computers', 'tree-computers');
 
+//dismiss pinned tooltip when clicking the close label, clicking outside, or pressing Escape
+greenEl.addEventListener('click', () => {
+    if (pinnedNode) closeTooltip();
+});
+
+document.addEventListener('click', (e) => {
+    if (pinnedNode && !tooltip.contains(e.target) && !e.target.closest('.talent-node')) {
+        closeTooltip();
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pinnedNode) {
+        closeTooltip();
+    }
+});
+
 //
 //Tree Hover-Focus Logic
 //
@@ -248,6 +312,7 @@ window.addEventListener('load', () => {
 let resizeTimer;
 window.addEventListener('resize', () => {
     document.body.classList.add('preload'); //disable animations so that the proceeding resize works instantly
+    if (pinnedNode) closeTooltip();
 
     //clear the timer if the user is still actively dragging the window
     clearTimeout(resizeTimer);
