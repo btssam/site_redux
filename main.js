@@ -250,6 +250,19 @@ buildTreeHTML('arts', 'tree-arts');
 buildTreeHTML('games', 'tree-games');
 buildTreeHTML('computers', 'tree-computers');
 
+//jump to linked project card from inside a pinned tooltip
+tooltip.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    closeTooltip();
+    const card = target.closest('.project-card') || target;
+    const snapTarget = (card.id === 'last-project' && !compactLayoutQuery.matches) ? bottomNav : card;
+    snapToTarget(snapTarget);
+});
+
 //dismiss pinned tooltip when clicking the close label, clicking outside, or pressing Escape
 greenEl.addEventListener('click', () => {
     if (pinnedNode) closeTooltip();

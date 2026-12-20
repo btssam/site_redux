@@ -576,6 +576,16 @@
     line-height: 1.3;
 }
 
+.tooltip-desc a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.tooltip-desc a:hover,
+.tooltip-desc a:focus-visible {
+    color: #e07b50;
+}
+
 .tooltip-green {
     color: #40FF40;
     margin-top: 1.5lvh;

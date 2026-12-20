@@ -37,7 +37,7 @@ const treeDatabase = {
                 type: "[3/3] - Advanced",
                 req: "",
                 desc: "Composing structured narrative, technical documentation, and other written content.",
-                descLong: "I write structured narrative and technical documentation across game projects, from branching interactive fiction to design documents used to scope and coordinate development. For Merc, I wrote a 29,828-word branching narrative across 117 passages, and I maintain the core design documentation for Acolytes.",
+                descLong: "I write structured narrative and technical documentation across game projects, from branching interactive fiction to design documents used to scope and coordinate development. For my project <a href='#merc'>Merc</a>, I wrote a 29,828-word branching narrative across 117 passages, and I maintain the core design documentation for the game <a href='#acolytes'>Acolytes</a>.",
                 points: "3/3",
                 pointClass: "full",
                 gridPos: "2 / 1"
@@ -255,7 +255,7 @@ const treeDatabase = {
                 type: "[3/3] - Advanced",
                 req: "Requires Game Design Fundamentals",
                 desc: "Creating and balancing the underlying rules, economies, and mathematical systems that govern gameplay.",
-                descLong: "I design and balance interrelated game systems, often blending genres and prioritizing unique mechanics. For my project Super Arena, I structured rule sets and interconnected systems to shape the game's flow and offer distinct tactical choices.",
+                descLong: "I design and balance interrelated game systems, often blending genres and prioritizing unique mechanics. For my project <a href='#super-arena'>Super Arena</a>, I structured rule sets and interconnected systems to shape the game's flow and offer distinct tactical choices.",
                 points: "3/3",
                 pointClass: "full",
                 gridPos: "2 / 2"
@@ -363,7 +363,7 @@ const treeDatabase = {
                 type: "[2/3] - Proficient",
                 req: "Requires Gameplay Programming",
                 desc: "Developing digital games in Unreal Engine, working within its C++ based architecture.",
-                descLong: "I have hands-on experience with Unreal Engine, understanding its general structure and interface, along with academic experience in C++ and experience writing Blueprints. On a multidisciplinary team in a rapid-development process, we created Home Away From Home, a 3D platformer, in Unreal Engine.",
+                descLong: "I have hands-on experience with Unreal Engine, understanding its general structure and interface, along with academic experience in C++ and experience writing Blueprints. On a multidisciplinary team in a rapid-development process, we created <a href='#home-away'>Home Away From Home</a>, a 3D platformer, in Unreal Engine.",
                 points: "2/3",
                 pointClass: "proficient",
                 gridPos: "6 / 3"
@@ -376,7 +376,7 @@ const treeDatabase = {
                 type: "[3/3] - Advanced",
                 req: "",
                 desc: "The production pipeline of scheduling, scoping, and coordinating a game from concept to completion.",
-                descLong: "I understand the game development pipeline, including how art and software workflows integrate across a multidisciplinary team. For my project Acolytes, a 2D tactical RPG deckbuilder, I serve as producer, establishing the project scope and assigning production tasks to coordinate the team. I have also provided production consulting on indie releases like Skeleton Mob Club, helping developers scope viable MVPs.",
+                descLong: "I understand the game development pipeline, including how art and software workflows integrate across a multidisciplinary team. For my project <a href='#acolytes'>Acolytes</a>, a 2D tactical RPG deckbuilder, I serve as producer, establishing the project scope and assigning production tasks to coordinate the team. I have also provided production consulting on indie games like <a href='#skeleton-mob-club'>Skeleton Mob Club</a>, helping developers scope viable MVPs.",
                 points: "3/3",
                 pointClass: "full",
                 gridPos: "6 / 4"
@@ -390,7 +390,7 @@ const treeDatabase = {
                 type: "[3/3] - Advanced",
                 req: "Requires Game Production Process",
                 desc: "Formulating and presenting game concepts to potential team members or stakeholders.",
-                descLong: "I have experience structuring and delivering project pitches. For Acolytes, I formulated the core vision and scope, successfully pitching the concept to university faculty and students to secure approval and recruit my development team.",
+                descLong: "I have experience structuring and delivering project pitches. For my project <a href='#acolytes'>Acolytes</a>, I formulated the core vision and scope, successfully pitching the concept to university faculty and students to secure approval and recruit my development team.",
                 points: "3/3",
                 pointClass: "full",
                 gridPos: "7 / 4"
@@ -512,7 +512,7 @@ const treeDatabase = {
                 type: "[3/3] - Advanced",
                 req: "",
                 desc: "The fundamental markup and styling languages used to structure and visually format content across the web.",
-                descLong: "I build interfaces and web content with HTML and CSS, including this very portfolio site alongside its JavaScript. I've also used Twine with HTML and CSS to build a text-based game, and have exported other game projects to HTML directly.",
+                descLong: "I build interfaces and web content with HTML and CSS, including this very portfolio site alongside its JavaScript. I've also used Twine with HTML and CSS to build the text-based game <a href='#merc'>Merc</a>, and have exported other game projects to HTML directly.",
                 points: "3/3",
                 pointClass: "full",
                 gridPos: "3 / 3"
@@ -633,7 +633,7 @@ const treeDatabase = {
                 type: "[3/3] - Advanced",
                 req: "",
                 desc: "Writing and maintaining structured technical guides, deployment protocols, and project design documents.",
-                descLong: "At Cisco, I authored technical documentation to standardize deployment protocols across distributed engineering teams. I also maintain project design documentation for Acolytes, structuring scope and production details for a multidisciplinary team.",
+                descLong: "At Cisco, I authored technical documentation to standardize deployment protocols across distributed engineering teams. I also maintain project design documentation for the game <a href='#acolytes'>Acolytes</a>, structuring scope and production details for a multidisciplinary team.",
                 points: "3/3",
                 pointClass: "full",
                 gridPos: "7 / 2"
