@@ -350,7 +350,7 @@ const treeDatabase = {
                 type: "[3/3] - Advanced",
                 req: "Requires Gameplay Programming",
                 desc: "Developing 2D and 3D games in Godot, using its node-based architecture and GDScript.",
-                descLong: "I have comprehensive knowledge of the Godot engine, having read through its entire official documentation. I use its node-based scene architecture, custom Resources, and GDScript to construct clean hierarchies and build responsive mechanics natively.",
+                descLong: "I have comprehensive knowledge of the Godot engine. I use its node-based scene architecture, custom Resources, and GDScript to construct clean hierarchies and build responsive mechanics natively.",
                 points: "3/3",
                 pointClass: "full",
                 gridPos: "6 / 2"
@@ -370,13 +370,13 @@ const treeDatabase = {
             },
             {
                 id: "game-process",
-                label: "Game<br>Development<br>Process",
+                label: "Game<br>Production<br>Process",
                 icon: "Game_Icons/gd_process.png",
                 title: "Game Production Process",
                 type: "[3/3] - Advanced",
                 req: "",
                 desc: "The production pipeline of scheduling, scoping, and coordinating a game from concept to completion.",
-                descLong: "I understand the game development pipeline, including how art and software workflows integrate across a multidisciplinary team. For my project Acolytes, a 2D tactical RPG deckbuilder, I will serve as producer, establishing the initial project scope and assigning production tasks to coordinate the team. I have also provided production consulting on indie releases, helping developers scope viable MVPs from concept through launch.",
+                descLong: "I understand the game development pipeline, including how art and software workflows integrate across a multidisciplinary team. For my project Acolytes, a 2D tactical RPG deckbuilder, I serve as producer, establishing the project scope and assigning production tasks to coordinate the team. I have also provided production consulting on indie releases like Skeleton Mob Club, helping developers scope viable MVPs.",
                 points: "3/3",
                 pointClass: "full",
                 gridPos: "6 / 4"
@@ -389,7 +389,7 @@ const treeDatabase = {
                 title: "Pitching",
                 type: "[3/3] - Advanced",
                 req: "Requires Game Production Process",
-                desc: "Formulating and presenting game concepts to potential team members or faculty.",
+                desc: "Formulating and presenting game concepts to potential team members or stakeholders.",
                 descLong: "I have experience structuring and delivering project pitches. For Acolytes, I formulated the core vision and scope, successfully pitching the concept to university faculty and students to secure approval and recruit my development team.",
                 points: "3/3",
                 pointClass: "full",
@@ -499,7 +499,7 @@ const treeDatabase = {
                 type: "[2/3] - Proficient",
                 req: "Requires Networking, Programming Languages, and HTML/CSS",
                 desc: "Using architectural frameworks to develop, maintain, and scale web applications and services.",
-                descLong: "My primary experience with web frameworks involves Django, which I utilized at Cisco to maintain deployment pipelines handling real-time router telemetry. I also have familiarity with React and AngularJS.",
+                descLong: "My primary experience with web frameworks involves Django, which I utilized at Cisco to handle real-time router telemetry. I also have familiarity with React and Angular.",
                 points: "2/3",
                 pointClass: "proficient",
                 gridPos: "3 / 2"
@@ -539,7 +539,7 @@ const treeDatabase = {
                 type: "[2/3] - Proficient",
                 req: "Requires Databases, Web Frameworks, and Message Brokers",
                 desc: "Developing and integrating front-end interfaces with back-end infrastructure of software applications.",
-                descLong: "My work at Cisco required a full-stack understanding to keep deployments running end to end. I integrated back-end Django pipelines, databases, and message brokers to ensure front-end telemetry platforms functioned reliably.",
+                descLong: "My work at Cisco required a full-stack understanding to keep deployments running end to end. I integrated back-end Django services, databases, and message brokers to ensure front-end telemetry platforms functioned reliably.",
                 points: "2/3",
                 pointClass: "proficient",
                 gridPos: "4 / 2"
@@ -560,9 +560,9 @@ const treeDatabase = {
             //row5
             {
                 id: "dev-ops",
-                label: "Dev Ops",
+                label: "DevOps",
                 icon: "Computer_Icons/dev_ops.png",
-                title: "Dev Ops",
+                title: "DevOps",
                 type: "[3/3] - Advanced",
                 req: "Requires Full Stack Development and Containers",
                 desc: "The alignment of software development and IT operations to optimize CI/CD workflows and provide continuous delivery.",
@@ -620,7 +620,7 @@ const treeDatabase = {
                 type: "[2/3] - Proficient",
                 req: "Requires Operating Systems",
                 desc: "Configuring, maintaining, and operating computer systems, servers, and automated protocols for distributed teams.",
-                descLong: "My system administration experience comes through software engineering and Dev Ops work, where I've set up and troubleshot servers and virtual machines in clustered environments. This included tasks like disk partitioning, network configuration, and authoring standard operating procedures to maintain system stability.",
+                descLong: "My system administration experience comes through software engineering and DevOps work, where I've set up and troubleshot servers and virtual machines in clustered environments. This included tasks like disk partitioning, network configuration, and authoring standard operating procedures to maintain system stability.",
                 points: "2/3",
                 pointClass: "proficient",
                 gridPos: "7 / 1"
